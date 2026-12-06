@@ -1,0 +1,69 @@
+{
+ "hesap": [
+  200,
+  9
+ ],
+ "gh_hesap": 201,
+ "burolar": [
+  200,
+  325
+ ],
+ "gh_burolar": 201,
+ "ligler": [
+  200,
+  2020
+ ],
+ "gh_ligler": 201,
+ "pazarlar": [
+  200,
+  74475
+ ],
+ "gh_pazarlar": 201,
+ "fikstur_pl_bitmis": [
+  200,
+  888
+ ],
+ "fikstur_tarih_araligi": [
+  "2024-08-19T19:00:00.000Z",
+  "2026-12-05T20:00:00.000Z"
+ ],
+ "ornek_mac": {
+  "fixtureId": "id1000001772221460",
+  "startTime": "2026-12-05T20:00:00.000Z",
+  "ev": "Brentford FC",
+  "dep": "Manchester City"
+ },
+ "gecmis_oran": 200,
+ "gelen_burolar": [
+  "pinnacle+30"
+ ],
+ "gelen_pazar_sayisi": 167,
+ "korner_kart_geldi_mi": {
+  "totals-corners": 23,
+  "totals-bookings": 5,
+  "spreads-corners": 19,
+  "spreads-bookings": 3,
+  "teamtotals-corners-team1": 18,
+  "1x2": 2,
+  "totals": 21
+ },
+ "ornek_fiyat_dizisi": {
+  "pazar": "10924",
+  "tur": "totals-bookings",
+  "adet": 65,
+  "ilk": {
+   "createdAt": "2026-12-02T21:26:08.123Z",
+   "price": 1.284,
+   "limit": 264,
+   "active": true,
+   "exchangeMeta": null
+  },
+  "son": {
+   "createdAt": "2026-12-05T20:00:30.211Z",
+   "price": 1.349,
+   "limit": 2148,
+   "active": false,
+   "exchangeMeta": null
+  }
+ }
+}
