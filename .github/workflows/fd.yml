@@ -1,0 +1,30 @@
+name: Guncel sezon oranlari (football-data)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4,16 * * *'
+  push:
+    paths: ['fd.py', '.github/workflows/fd.yml']
+permissions:
+  contents: write
+concurrency:
+  group: fd
+  cancel-in-progress: false
+jobs:
+  fd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 fd.py
+      - name: Depoya yaz
+        run: |
+          git config user.name "oran-toplayici"
+          git config user.email "oran-toplayici@users.noreply.github.com"
+          git add -A fd || true
+          git diff --cached --quiet || git commit -m "Guncel sezon oranlari"
+          git pull --rebase -q || true
+          git push -q || true

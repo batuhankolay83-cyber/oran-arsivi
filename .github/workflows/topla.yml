@@ -1,0 +1,38 @@
+name: Oran toplayici
+on:
+  workflow_dispatch:
+    inputs:
+      kip:
+        description: Calisma kipi
+        default: kesif
+        type: choice
+        options: [kesif, arsiv]
+  push:
+    paths: ['topla.py', '.github/workflows/topla.yml']
+permissions:
+  contents: write
+concurrency:
+  group: topla
+  cancel-in-progress: false
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Calistir
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+        run: python3 topla.py "${{ inputs.kip || 'kesif' }}"
+      - name: Sonuclari depoya yaz
+        if: always()
+        run: |
+          git config user.name "oran-toplayici"
+          git config user.email "oran-toplayici@users.noreply.github.com"
+          git add -A ham || true
+          git diff --cached --quiet || git commit -m "Toplayici ciktisi (${{ inputs.kip || 'kesif' }})"
+          git pull --rebase -q || true
+          git push -q || true
